@@ -12,16 +12,16 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name' => 'Anna',
             'surname' => 'Admin Prova',
-            'email' => 'admin@labrasa.test',
+            'email' => 'admin@braseriaeric.test',
             'phone' => '600000001',
             'password' => 'Admin1234',
             'role' => User::ROLE_ADMIN,
         ]);
 
         $clients = [
-            ['Marc', 'Client Prova', 'client@labrasa.test', '600000002'],
-            ['Laia', 'Puig Soler', 'laia@labrasa.test', '600000003'],
-            ['Pau', 'Vidal Roca', 'pau@labrasa.test', '600000004'],
+            ['Marc', 'Client Prova', 'client@braseriaeric.test', '600000002'],
+            ['Laia', 'Puig Soler', 'laia@braseriaeric.test', '600000003'],
+            ['Pau', 'Vidal Roca', 'pau@braseriaeric.test', '600000004'],
         ];
 
         foreach ($clients as $client) {

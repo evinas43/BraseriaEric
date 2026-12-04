@@ -1,59 +1,117 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Braseria de l'Eric
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicació web de gestió d'un restaurant feta amb **Laravel 12** per al projecte final del mòdul 0613 (2n DAW).
+Aquest lliurament correspon a l'**Sprint 1**: identitat del restaurant, usuaris i rols, i gestió de la carta.
 
-## About Laravel
+Totes les dades del restaurant i dels usuaris de prova són **fictícies**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Funcionalitats (Sprint 1)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Part pública
+- **Inici** (`/`): nom, tipologia, descripció, adreça, telèfon, correu i horari del restaurant. Aquestes dades es configuren a `config/restaurant.php`.
+- **Carta** (`/carta`): plats agrupats per categoria, en l'ordre definit per l'administració. Només surten les categories que tenen plats. Cada plat mostra la descripció, el preu, els al·lèrgens i la foto (si en té).
+- **Registre** (`/registre`): crea un compte de client amb nom, cognoms, correu, telèfon i contrasenya (mínim 8 caràcters).
+- **Inici i tancament de sessió** (`/login`, `/logout`), amb l'opció de recordar la sessió.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Clients identificats
+- **Perfil** (`/perfil`): consultar i modificar les seves dades. Si es deixa la contrasenya buida, no es canvia.
 
-## Learning Laravel
+### Administració (`/admin`, només el rol `admin`)
+- **Tauler**: nombre de clients, categories i plats.
+- **Categories**: crear, editar i eliminar. No es pot eliminar una categoria que encara té plats.
+- **Plats**: crear, editar i eliminar, amb categoria, preu, al·lèrgens i foto opcional (màxim 2 MB).
+- **Clients**: llistar, editar les seves dades i eliminar-los. Des d'aquí no es poden modificar comptes d'administrador.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+L'accés a l'administració el controla el middleware `admin` (`app/Http/Middleware/EnsureUserIsAdmin.php`): si l'usuari no és administrador, retorna un error 403.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Requisits
+- PHP 8.2 o superior, amb les extensions `pdo_mysql`, `fileinfo`, `mbstring` i `openssl`
+- Composer 2
+- MySQL o MariaDB (per exemple, el de XAMPP)
 
-## Laravel Sponsors
+## Instal·lació
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+# 1. Dependències de PHP (crea la carpeta vendor/)
+composer install
 
-### Premium Partners
+# 2. Fitxer de configuració i clau de l'aplicació
+copy .env.example .env
+php artisan key:generate
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 3. Enllaç perquè les fotos dels plats siguin visibles des del navegador
+php artisan storage:link
+```
 
-## Contributing
+### Base de dades
+Crea la base de dades (a phpMyAdmin o a `mysql`):
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```sql
+CREATE DATABASE restaurant_Eric CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-## Code of Conduct
+Després tria **una** de les dues opcions:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Importar l'exportació inclosa** amb les dades de prova (`database/restaurant.sql`):
+  ```bash
+  mysql -u root restaurant_Eric -e "source database/restaurant.sql"
+  ```
+- **Crear les taules i les dades de prova amb Laravel**:
+  ```bash
+  php artisan migrate --seed
+  ```
 
-## Security Vulnerabilities
+### Engegar el servidor
+```bash
+# Només en aquest ordinador
+php artisan serve
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Accessible des d'altres equips de la xarxa (per exemple, campalans1)
+php artisan serve --host=0.0.0.0 --port=8000
+```
 
-## License
+## Configuració (`.env`)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Variable | Valor | Per a què serveix |
+|---|---|---|
+| `APP_NAME` | `"Braseria de l'Eric"` | Nom del restaurant (va entre cometes perquè té espais) |
+| `APP_URL` | `http://localhost:8000` | Adreça base. A Isard, la IP de la xarxa campalans1 |
+| `DB_CONNECTION` | `mysql` | Tipus de base de dades |
+| `DB_HOST` / `DB_PORT` | `127.0.0.1` / `3306` | On és MySQL |
+| `DB_DATABASE` | `restaurant_Eric` | Nom de la base de dades |
+| `DB_USERNAME` / `DB_PASSWORD` | `root` / *(buit)* | Usuari de MySQL. Si `root` té contrasenya, posa-la aquí |
+
+La resta de dades del restaurant (tipologia, adreça, telèfon, correu i horari) són a `config/restaurant.php`.
+
+Si canvies el `.env` amb el servidor engegat, atura'l (Ctrl+C), executa `php artisan config:clear` i torna'l a engegar.
+
+## Usuaris de prova
+
+| Rol | Correu | Contrasenya |
+|---|---|---|
+| Administrador | `admin@braseriaeric.test` | `Admin1234` |
+| Client | `client@braseriaeric.test` | `Client1234` |
+| Client | `laia@braseriaeric.test` | `Client1234` |
+| Client | `pau@braseriaeric.test` | `Client1234` |
+
+Els seeders també creen 6 categories (Entrants, Amanides, Carns a la brasa, Peix, Postres i Begudes) i els seus plats.
+
+## Estructura principal
+
+| Fitxer o carpeta | Contingut |
+|---|---|
+| `routes/web.php` | Totes les rutes, agrupades per públic, visitants, usuaris identificats i administració |
+| `app/Http/Controllers/` | Controladors públics, `Auth/` (registre i login) i `Admin/` (administració) |
+| `app/Http/Middleware/EnsureUserIsAdmin.php` | Middleware `admin` |
+| `app/Models/` | `User` (amb els rols), `Category` i `Dish` |
+| `database/migrations/` | Taules `users`, `categories` i `dishes` |
+| `database/seeders/` | `DatabaseSeeder` (usuaris) i `MenuSeeder` (carta) |
+| `resources/views/` | Vistes Blade |
+| `config/restaurant.php` | Identitat del restaurant |
+| `public/css/app.css` | Estils (sense npm ni Vite) |
+
+## Pendent i errors coneguts
+- **Les reserves no estan fetes** (Sprint 2). El menú mostra «Reserves (properament)», que encara no és cap enllaç.
+- **Els missatges d'error de validació surten en anglès.** L'aplicació té `APP_LOCALE=en` i no s'ha instal·lat el paquet de traduccions al català. Els textos propis de l'aplicació sí que són en català.
+- **Eliminar un client l'esborra definitivament.** De moment no té dades associades. A l'Sprint 2 caldrà decidir què passa amb les seves reserves.
+- **Les llistes de l'administració no tenen paginació** ni cercador.
