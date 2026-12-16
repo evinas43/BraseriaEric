@@ -8,5 +8,6 @@ return [
     'phone' => '930 000 000',
     'email' => 'hola@braseriaeric.test',
     'opening_hours' => 'De dimarts a diumenge, migdia i nit. Dilluns tancat.',
-];
+    'closed_day' => 1
+    ];
     

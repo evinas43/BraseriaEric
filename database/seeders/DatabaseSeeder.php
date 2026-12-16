@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($clients as $client) {
-            User::create([  
+            User::create([
                 'name' => $client[0],
                 'surname' => $client[1],
                 'email' => $client[2],
@@ -36,5 +36,9 @@ class DatabaseSeeder extends Seeder
         }
 
         $this->call(MenuSeeder::class);
+
+        $this->call(TablesAndShiftsSeeder::class);
+
+        $this->call(ReservationSeeder::class);
     }
 }

@@ -15,7 +15,9 @@
     <a class="btn" href="{{ route('admin.categories.index') }}">Gestiona les categories</a>
     <a class="btn" href="{{ route('admin.dishes.index') }}">Gestiona els plats</a>
     <a class="btn" href="{{ route('admin.clients.index') }}">Gestiona els clients</a>
-    {{-- SPRINT 2: taules, torns i reserves --}}
+    <a class="btn" href="{{ route('admin.tables.index') }}">Gestiona les taules</a>
+    <a class="btn" href="{{ route('admin.shifts.index') }}">Gestiona els torns</a>
+
 
 
 </p>

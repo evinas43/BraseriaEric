@@ -14,12 +14,13 @@
             <a class="brand" href="{{ route('home') }}">{{ config('restaurant.name') }}</a>
             <a href="{{ route('home') }}">Inici</a>
             <a href="{{ route('menu') }}">Carta</a>
-            <span>Reserves (properament)</span>
+            <a href="{{ route('bookings.create') }}">Reserva</a>
 
             @auth
             @if (auth()->user()->isAdmin())
             <a href="{{ route('admin.dashboard') }}">Administració</a>
             @endif
+            <a href="{{ route('bookings.mine') }}">Les meves reserves</a>
             <a href="{{ route('profile.edit') }}">{{ auth()->user()->name }}</a>
             <form class="inline" method="POST" action="{{ route('logout') }}">
                 @csrf
